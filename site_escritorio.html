@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Almeida Negri - Controle de Agendamentos</title>
+    <!-- Tailwind CSS para estilização moderna e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts para tipografia elegante -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <!-- FontAwesome para ícones profissionais -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcfbfa; /* Fundo creme sutil combinando com a marca */
+        }
+        .serif-brand {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .cinzel-brand {
+            font-family: 'Cinzel', serif;
+        }
+        .signature-brand {
+            font-family: 'Great Vibes', cursive;
+        }
+        /* Custom scrollbar para navegadores webkit */
+        .scrollbar-none::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-none {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Estilos específicos de impressão para preservar cabeçalho e estrutura oficial */
+        @media print {
+            body {
+                background-color: white !important;
+                color: black !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+            .card-client {
+                border: 1px solid #ddd !important;
+                box-shadow: none !important;
+                margin-bottom: 1.5rem !important;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+<!-- Cabeçalho Principal (Fiel à identidade visual minimalista e requintada) -->
+<header class="bg-[#faf8f5] border-b border-stone-200 py-10 px-4 sm:px-8 shadow-sm">
+    <div class="max-w-4xl mx-auto flex flex-col items-center justify-center text-center">
+        
+        <!-- Identidade Visual Tipográfica Nobre (Design Limpo e Minimalista sem Logos Externas) -->
+        <div class="relative flex flex-col items-center select-none">
+            <h1 class="cinzel-brand text-[11px] sm:text-xs font-bold tracking-[0.4em] text-[#611c24] uppercase leading-none">
+                ADVOCACIA PREVIDENCIÁRIA
+            </h1>
+            <h2 class="serif-brand text-5xl sm:text-7xl font-light text-[#611c24] tracking-wide mt-4 mb-2">
+                Almeida Negri
+            </h2>
+            <!-- Assinatura fluida e manuscrita perfeitamente posicionada -->
+            <p class="signature-brand text-4xl sm:text-6xl text-[#611c24] -mt-4 mb-2 font-medium transform rotate-[-0.5deg]">
+                Dra. Sônia Almeida Negri
+            </p>
+        </div>
+        
+        <p class="text-[11px] text-stone-400 font-semibold italic mt-4">Atualizado por Adriely/Caique em 02/07/2026</p>
+
+        <!-- Ficha de Contatos e Dados em formato discreto e elegante -->
+        <div class="w-full mt-8 pt-6 border-t border-stone-200/60 grid grid-cols-1 md:grid-cols-2 gap-4 text-left text-xs text-stone-600 max-w-3xl px-4">
+            <div class="space-y-1">
+                <p class="font-bold text-[#611c24] tracking-wider cinzel-brand text-[11px]">S. M. A. NEGRI LTDA</p>
+                <p><span class="font-semibold text-stone-700">CNPJ:</span> 32.188.321/0001-58</p>
+                <p><span class="font-semibold text-stone-700">Endereço:</span> Av. Brasil, nº 3385, Bairro Princesa Isabel, Alta Floresta do Oeste/RO</p>
+            </div>
+            <div class="space-y-1 md:text-right">
+                <p><span class="font-semibold text-stone-700">E-mails:</span> soniaadvprev1@gmail.com | soniaadvprev2@gmail.com</p>
+                <p><span class="font-semibold text-stone-700">Celular:</span> (69) 99917-0076 | (69) 9271-2296</p>
+                <p class="text-[10px] text-stone-400">Dr. Sonia Maria Antônio de Almeida Negri</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Bloco exclusivo de impressão para o título do período atual -->
+<div class="print-only hidden text-center my-6">
+    <h2 class="cinzel-brand text-lg font-bold text-[#611c24] uppercase tracking-wider">
+        CONTROLE DE AGENDAMENTOS / CONSULTAS E EXAMES
+    </h2>
+    <h3 class="serif-brand text-base font-bold text-stone-700 uppercase mt-1" id="print-period-title">
+        PASTA: JULHO DE 2026
+    </h3>
+</div>
+
+<main class="flex-grow max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
+    
+    <!-- Seção Administrativa / Controle Superior -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-stone-100/70 p-4 rounded-xl border border-stone-200 no-print shadow-sm">
+        <div>
+            <h3 class="text-lg font-bold text-stone-800 cinzel-brand">Controle de Agendamentos, Consultas e Exames</h3>
+            <p class="text-xs text-stone-500 mt-1" id="update-info-label">Sincronizado e salvo localmente no navegador</p>
+        </div>
+        <div class="flex flex-wrap gap-2 w-full sm:w-auto">
+            <button onclick="openClientModal()" class="flex-1 sm:flex-initial bg-[#611c24] hover:bg-[#4a1218] text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 shadow-md">
+                <i class="fa-solid fa-plus"></i> Novo Cliente
+            </button>
+            <button onclick="window.print()" class="flex-1 sm:flex-initial bg-white hover:bg-stone-50 text-stone-700 border border-stone-300 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-print"></i> Imprimir/PDF
+            </button>
+            <button onclick="exportJSONBackup()" class="bg-stone-200 hover:bg-stone-300 text-stone-700 px-3 py-2 rounded-lg text-sm font-semibold transition-all duration-200" title="Exportar Backup dos Dados">
+                <i class="fa-solid fa-download"></i> Backup
+            </button>
+        </div>
+    </div>
+
+    <!-- CONTROLE DE PASTAS DE ARQUIVOS (ORGANIZAÇÃO DE ANOS E MESES) -->
+    <div class="bg-white border border-stone-200 p-4 rounded-2xl shadow-sm no-print space-y-4">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pb-3 border-b border-stone-100">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-[#611c24]/10 flex items-center justify-center text-[#611c24]">
+                    <i class="fa-regular fa-folder-open text-base"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-stone-800 text-sm tracking-wider cinzel-brand">Pastas de Agendamentos</h4>
+                    <p class="text-[10px] text-stone-400 font-semibold uppercase tracking-wider">Clique nos meses para navegar nas pastas</p>
+                </div>
+            </div>
+            
+            <!-- Seletor de Ano Atual -->
+            <div class="flex items-center gap-2 bg-stone-50 border border-stone-200 rounded-lg p-1">
+                <span class="text-xs text-stone-500 font-semibold px-2 uppercase tracking-wider">Ano de Trabalho:</span>
+                <select id="select-year" onchange="changeYearFilter(this.value)" class="border-0 rounded-md px-3 py-1 text-sm bg-white font-bold text-[#611c24] focus:outline-none focus:ring-1 focus:ring-[#611c24] shadow-sm">
+                    <option value="2025">2025</option>
+                    <option value="2026" selected>2026</option>
+                    <option value="2027">2027</option>
+                    <option value="2028">2028</option>
+                    <option value="2029">2029</option>
+                    <option value="2030">2030</option>
+                    <option value="2031">2031</option>
+                    <option value="2032">2032</option>
+                    <option value="2033">2033</option>
+                    <option value="2034">2034</option>
+                    <option value="2035">2035</option>
+                </select>
+            </div>
+        </div>
+        
+        <!-- Grade de Meses Ativos -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-12 gap-2" id="months-navigation-grid">
+            <!-- Gerado dinamicamente via Javascript -->
+        </div>
+    </div>
+
+    <!-- Estatísticas e Indicadores (Dashboard de 5 Colunas) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 no-print">
+        <!-- Indicador 1: Total de Clientes -->
+        <div class="bg-white border border-stone-200 p-4 rounded-xl shadow-sm flex items-center gap-3">
+            <div class="p-2.5 bg-stone-100 text-stone-700 rounded-lg">
+                <i class="fa-solid fa-users text-lg"></i>
+            </div>
+            <div>
+                <p class="text-[10px] text-stone-500 uppercase font-bold tracking-wider">Clientes Cadastrados</p>
+                <h4 class="text-xl font-bold text-stone-900" id="stat-total-clients">0</h4>
+            </div>
+        </div>
+        
+        <!-- Indicador 2: Faturamento Dra. Sônia -->
+        <div class="bg-white border border-stone-200 p-4 rounded-xl shadow-sm flex items-center gap-3">
+            <div class="p-2.5 bg-amber-50 text-amber-800 rounded-lg">
+                <i class="fa-solid fa-hand-holding-dollar text-lg"></i>
+            </div>
+            <div>
+                <p class="text-[10px] text-stone-500 uppercase font-bold tracking-wider">Dra. Sônia Paga</p>
+                <h4 class="text-xl font-bold text-[#611c24]" id="stat-total-sonia">R$ 0,00</h4>
+            </div>
+        </div>
+
+        <!-- Indicador 3: Faturamento Clientes Individual -->
+        <div class="bg-white border border-stone-200 p-4 rounded-xl shadow-sm flex items-center gap-3">
+            <div class="p-2.5 bg-emerald-50 text-emerald-700 rounded-lg">
+                <i class="fa-solid fa-circle-dollar-to-slot text-lg"></i>
+            </div>
+            <div>
+                <p class="text-[10px] text-stone-500 uppercase font-bold tracking-wider">Clientes Pagam</p>
+                <h4 class="text-xl font-bold text-emerald-700" id="stat-total-clients-pay">R$ 0,00</h4>
+            </div>
+        </div>
+
+        <!-- Indicador 4: Tipos de Processo -->
+        <div class="bg-white border border-stone-200 p-4 rounded-xl shadow-sm flex items-center gap-3">
+            <div class="p-2.5 bg-blue-50 text-blue-700 rounded-lg">
+                <i class="fa-solid fa-gavel text-lg"></i>
+            </div>
+            <div>
+                <p class="text-[10px] text-stone-500 uppercase font-bold tracking-wider">Administrativo / Jud.</p>
+                <h4 class="text-xl font-bold text-stone-900" id="stat-process-types">0 / 0</h4>
+            </div>
+        </div>
+
+        <!-- Indicador 5: Quantidade de quem paga -->
+        <div class="bg-white border border-stone-200 p-4 rounded-xl shadow-sm flex items-center gap-3">
+            <div class="p-2.5 bg-stone-50 text-stone-600 rounded-lg">
+                <i class="fa-solid fa-calculator text-lg"></i>
+            </div>
+            <div>
+                <p class="text-[10px] text-stone-500 uppercase font-bold tracking-wider">Resp. Sônia / Cli.</p>
+                <h4 class="text-xl font-bold text-stone-800" id="stat-count-payer">0 / 0</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filtros de Pesquisa -->
+    <div class="bg-white border border-stone-200 p-4 rounded-xl shadow-sm space-y-3 no-print">
+        <div class="flex flex-col md:flex-row gap-3">
+            <div class="relative flex-grow">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-stone-400">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </span>
+                <input type="text" id="search-input" oninput="applyFilters()" placeholder="Pesquise por nome, observação, cidade de origem... (Busca em todas as pastas)" class="w-full pl-10 pr-4 py-2 border border-stone-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#611c24]">
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <!-- Filtro de Tipo -->
+                <select id="filter-type" onchange="applyFilters()" class="border border-stone-200 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#611c24]">
+                    <option value="">Todos os Tipos</option>
+                    <option value="Administrativo">Administrativo</option>
+                    <option value="Judicial">Judicial</option>
+                </select>
+                <!-- Filtro de Pagador -->
+                <select id="filter-payer" onchange="applyFilters()" class="border border-stone-200 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#611c24]">
+                    <option value="">Quem Paga (Todos)</option>
+                    <option value="Cliente">Cliente irá pagar</option>
+                    <option value="Dra. Sônia">Dra. Sônia irá pagar</option>
+                </select>
+                <!-- Filtro de Status de Declaração -->
+                <select id="filter-decl" onchange="applyFilters()" class="border border-stone-200 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#611c24]">
+                    <option value="">Declaração (Todas)</option>
+                    <option value="Sim">Sim / Enviada</option>
+                    <option value="Não">Não enviada</option>
+                </select>
+                <!-- Reset de Filtros -->
+                <button onclick="resetFilters()" class="bg-stone-100 hover:bg-stone-200 text-stone-700 px-3 py-2 rounded-lg text-sm font-semibold transition-colors duration-150">
+                    Limpar Filtros
+                </button>
+            </div>
+        </div>
+        <div id="search-info-badge" class="hidden text-[11px] text-[#611c24] font-semibold bg-red-50/50 border border-red-100 px-3 py-1.5 rounded-lg">
+            <i class="fa-solid fa-circle-info mr-1"></i> Pesquisa global ativa: exibindo resultados encontrados em qualquer pasta de ano e mês.
+        </div>
+    </div>
+
+    <!-- Abas de Navegação / Cidades -->
+    <div class="border-b border-stone-200 no-print">
+        <nav class="flex space-x-8" aria-label="Abas de Cidades" id="tabs-navigation">
+            <!-- Abas serão geradas dinamicamente aqui -->
+        </nav>
+    </div>
+
+    <!-- Lista Principal de Clientes -->
+    <div id="clients-container" class="space-y-8">
+        <!-- O conteúdo será gerado dinamicamente via JS -->
+    </div>
+
+</main>
+
+<!-- Modal para Adicionar/Editar Cliente -->
+<div id="client-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden no-print">
+    <div class="bg-white rounded-2xl w-full max-w-2xl shadow-xl max-h-[90vh] overflow-y-auto flex flex-col">
+        <!-- Cabeçalho do Modal -->
+        <div class="p-6 border-b border-stone-200 flex justify-between items-center bg-stone-50 rounded-t-2xl">
+            <h3 class="text-xl font-bold text-[#611c24] cinzel-brand" id="modal-title">Novo Agendamento</h3>
+            <button onclick="closeClientModal()" class="text-stone-400 hover:text-stone-600 transition-colors">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- Formulário de Agendamento -->
+        <form id="client-form" onsubmit="saveClient(event)" class="p-6 space-y-4 text-sm">
+            <input type="hidden" id="form-client-id">
+            
+            <!-- Linha 0: Pasta Mensal/Anual Organizacional (Nova Funcionalidade) -->
+            <div class="bg-stone-50 border border-stone-200 p-4 rounded-xl space-y-3">
+                <div class="flex items-center gap-1.5 text-stone-700">
+                    <i class="fa-regular fa-folder text-[#611c24] text-xs"></i>
+                    <span class="font-bold text-xs uppercase tracking-wider text-stone-600">Pasta de Destino (Mês/Ano de Trabalho)</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-stone-500 mb-1">Ano da Pasta *</label>
+                        <select id="form-ref-year" required class="w-full px-3 py-1.5 border border-stone-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#611c24] bg-white font-semibold text-stone-700">
+                            <option value="2025">2025</option>
+                            <option value="2026">2026</option>
+                            <option value="2027">2027</option>
+                            <option value="2028">2028</option>
+                            <option value="2029">2029</option>
+                            <option value="2030">2030</option>
+                            <option value="2031">2031</option>
+                            <option value="2032">2032</option>
+                            <option value="2033">2033</option>
+                            <option value="2034">2034</option>
+                            <option value="2035">2035</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-stone-500 mb-1">Mês da Pasta *</label>
+                        <select id="form-ref-month" required class="w-full px-3 py-1.5 border border-stone-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#611c24] bg-white font-semibold text-stone-700">
+                            <option value="01">01 - Janeiro</option>
+                            <option value="02">02 - Fevereiro</option>
+                            <option value="03">03 - Março</option>
+                            <option value="04">04 - Abril</option>
+                            <option value="05">05 - Maio</option>
+                            <option value="06">06 - Junho</option>
+                            <option value="07">07 - Julho</option>
+                            <option value="08">08 - Agosto</option>
+                            <option value="09">09 - Setembro</option>
+                            <option value="10">10 - Outubro</option>
+                            <option value="11">11 - Novembro</option>
+                            <option value="12">12 - Dezembro</option>
+                        </select>
+                    </div>
+                </div>
+                <p class="text-[10px] text-stone-400 font-medium italic"><i class="fa-solid fa-wand-magic-sparkles mr-1 text-[#611c24]"></i> Ao preencher a data de consulta abaixo, o sistema atualizará esta pasta automaticamente.</p>
+            </div>
+
+            <!-- Linha 1: Nome e Cidade -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Nome do Cliente *</label>
+                    <input type="text" id="form-name" required class="w-full px-3 py-2 border border-stone-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#611c24]" placeholder="Ex: Maria Mercedes...">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Cidade / Região *</label>
+                    <select id="form-city" required onchange="toggleMistosCityField()" class="w-full px-3 py-2 border border-stone-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#611c24] bg-white">
+                        <option value="Alta Floresta">Alta Floresta</option>
+                        <option value="Alto Alegre">Alto Alegre</option>
+                        <option value="Mistos">Mistos</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Campo dinâmico para especificar a cidade de origem caso selecione "Mistos" -->
+            <div id="form-mistos-city-container" class="hidden bg-amber-50/50 border border-amber-100 p-3 rounded-lg">
+                <label class="block text-xs font-bold text-amber-900 uppercase mb-1">Especificar Cidade (Mistos) *</label>
+                <input type="text" id="form-specific-city" class="w-full px-3 py-2 border border-amber-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white" placeholder="Ex: Cacoal, Rolim de Moura, etc...">
+            </div>
+
+            <!-- Linha 2: Tipo de Processo, Valor da Consulta e Valor do Exame -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Tipo de Processo</label>
+                    <div class="flex gap-4 mt-2">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="form-type" value="Administrativo" checked class="text-[#611c24] focus:ring-[#611c24]">
+                            <span>Administrativo</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="form-type" value="Judicial" class="text-[#611c24] focus:ring-[#611c24]">
+                            <span>Judicial</span>
+                        </label>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Valor da Consulta (R$)</label>
+                    <input type="number" id="form-consultation-value" step="0.01" class="w-full px-3 py-2 border border-stone-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#611c24]" placeholder="300,00" value="300.00">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Valor do Exame (R$)</label>
+                    <input type="number" id="form-exam-value" step="0.01" class="w-full px-3 py-2 border border-stone-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#611c24]" placeholder="0,00" value="0.00">
+                </div>
+            </div>
+
+            <hr class="border-stone-100 my-2">
+
+            <!-- Detalhes do Agendamento (Consulta, Retorno, Exame) -->
+            <div class="bg-stone-50 p-4 rounded-xl space-y-4">
+                <h4 class="font-bold text-[#611c24] text-xs uppercase tracking-wide">Datas e Agendamentos</h4>
+                
+                <!-- Consulta -->
+                <div class="border-b border-stone-200/50 pb-3">
+                    <p class="font-semibold text-xs text-[#611c24] mb-2"><i class="fa-solid fa-user-doctor mr-1"></i> Consulta Médica</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-stone-600 mb-1">Data da Consulta</label>
+                            <input type="date" id="form-date-appointment" onchange="autoSyncReferenceFolder(this.value)" class="w-full px-3 py-1.5 border border-stone-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#611c24]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-stone-600 mb-1">Horário da Consulta</label>
+                            <input type="time" id="form-time-appointment" class="w-full px-3 py-1.5 border border-stone-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#611c24]">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Retorno -->
+                <div class="border-b border-stone-200/50 pb-3">
+                    <p class="font-semibold text-xs text-purple-700 mb-2"><i class="fa-solid fa-rotate-left mr-1"></i> Retorno de Consulta</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-stone-600 mb-1">Data do Retorno</label>
+                            <input type="date" id="form-date-return" class="w-full px-3 py-1.5 border border-stone-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#611c24]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-stone-600 mb-1">Horário do Retorno</label>
+                            <input type="time" id="form-time-return" class="w-full px-3 py-1.5 border border-stone-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#611c24]">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exames -->
+                <div>
+                    <p class="font-semibold text-xs text-blue-700 mb-2"><i class="fa-solid fa-file-medical mr-1"></i> Exame Clínico</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-3">
+                        <div>
+                            <label class="block text-xs font-medium text-stone-600 mb-1">Data do Exame</label>
+                            <input type="date" id="form-date-exams" class="w-full px-3 py-1.5 border border-stone-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#611c24]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-stone-600 mb-1">Horário do Exame</label>
+                            <input type="time" id="form-time-exams" class="w-full px-3 py-1.5 border border-stone-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#611c24]">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-stone-600 mb-1">Quais exames serão realizados?</label>
+                        <input type="text" id="form-exam-type" class="w-full px-3 py-2 border border-stone-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#611c24]" placeholder="Ex: Ressonância magnética da coluna, Raio-X...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagamento e Declaração -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Quem Realizará o Pagamento?</label>
+                    <div class="flex flex-col gap-2 mt-2">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="form-payer" value="Cliente" checked class="text-[#611c24] focus:ring-[#611c24]">
+                            <span>Cliente irá realizar o pagamento</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="form-payer" value="Dra. Sônia" class="text-[#611c24] focus:ring-[#611c24]">
+                            <span>Dra. Sônia irá realizar o pagamento</span>
+                        </label>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Status da Declaração</label>
+                    <select id="form-declaration" class="w-full px-3 py-2 border border-stone-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#611c24] bg-white">
+                        <option value="Não">Não enviado</option>
+                        <option value="Sim">Sim / Enviada</option>
+                        <option value="Pendente">Pendente</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Observações extras -->
+            <div>
+                <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Observações adicionais</label>
+                <textarea id="form-notes" rows="2" class="w-full px-3 py-2 border border-stone-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#611c24]" placeholder="Ex: Informações sobre empréstimo, modalidade online, etc..."></textarea>
+            </div>
+
+            <!-- Rodapé com botões de ação -->
+            <div class="pt-4 border-t border-stone-100 flex justify-end gap-2">
+                <button type="button" onclick="closeClientModal()" class="px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-lg font-semibold transition-colors">
+                    Cancelar
+                </button>
+                <button type="submit" class="px-5 py-2 bg-[#611c24] hover:bg-[#4a1218] text-white rounded-lg font-semibold transition-colors">
+                    Salvar Registro
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Toast de feedback -->
+<div id="toast-message" class="fixed bottom-6 right-6 bg-stone-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none z-50">
+    <div class="text-emerald-400" id="toast-icon">
+        <i class="fa-solid fa-circle-check text-lg"></i>
+    </div>
+    <span class="text-sm font-medium" id="toast-text">Salvo com sucesso!</span>
+</div>
+
+<!-- Rodapé -->
+<footer class="bg-stone-100 border-t border-stone-200 py-6 text-center text-xs text-stone-500 mt-12 no-print">
+    <div class="max-w-7xl mx-auto px-4 space-y-2">
+        <p>S. M. A. NEGRI LTDA. - Todos os direitos reservados &copy; 2026</p>
+        <p class="text-[10px]">Desenvolvido com foco em produtividade para atendimento previdenciário.</p>
+    </div>
+</footer>
+
+<script>
+// Dados Iniciais mapeados com a nova estrutura de valores e datas de Referência (Mês/Ano)
+const defaultClients = [
+    {
+        id: "1",
+        name: "MARIA MERCEDES DE OLIVEIRA NAITECE",
+        city: "Alta Floresta",
+        specificCity: "",
+        type: "Administrativo",
+        appointmentDate: "2026-07-09",
+        appointmentTime: "09:30",
+        returnDate: "",
+        returnTime: "",
+        examDate: "",
+        examTime: "",
+        examType: "",
+        declaration: "Sim",
+        payer: "Cliente",
+        consultationValue: 300.00,
+        examValue: 0.00,
+        notes: "Declaração enviada.",
+        refMonth: "07",
+        refYear: "2026"
+    },
+    {
+        id: "2",
+        name: "MARLENE INGRID BARTZ",
+        city: "Alta Floresta",
+        specificCity: "",
+        type: "Administrativo",
+        appointmentDate: "2026-07-07",
+        appointmentTime: "18:00",
+        returnDate: "",
+        returnTime: "",
+        examDate: "",
+        examTime: "",
+        examType: "",
+        declaration: "Não",
+        payer: "Dra. Sônia",
+        consultationValue: 300.00,
+        examValue: 0.00,
+        notes: "Possível empréstimo com a Drª. Sonia. Consulta Online.",
+        refMonth: "07",
+        refYear: "2026"
+    },
+    {
+        id: "3",
+        name: "JOELMA AMARAL DA SILVA",
+        city: "Alta Floresta",
+        specificCity: "",
+        type: "Administrativo",
+        appointmentDate: "2026-07-20",
+        appointmentTime: "10:30",
+        returnDate: "",
+        returnTime: "",
+        examDate: "",
+        examTime: "",
+        examType: "",
+        declaration: "Não",
+        payer: "Cliente",
+        consultationValue: 300.00,
+        examValue: 0.00,
+        notes: "Possível empréstimo com a Drª. Sonia",
+        refMonth: "07",
+        refYear: "2026"
+    },
+    {
+        id: "4",
+        name: "EDILEUZA DOS SANTOS ANGELO OLIVEIRA",
+        city: "Alta Floresta",
+        specificCity: "",
+        type: "Administrativo",
+        appointmentDate: "2026-07-07",
+        appointmentTime: "18:00",
+        returnDate: "",
+        returnTime: "",
+        examDate: "",
+        examTime: "",
+        examType: "",
+        declaration: "Não",
+        payer: "Cliente",
+        consultationValue: 300.00,
+        examValue: 0.00,
+        notes: "",
+        refMonth: "07",
+        refYear: "2026"
+    },
+    {
+        id: "5",
+        name: "RENATO DOS SANTOS DE CAMPOS",
+        city: "Alto Alegre",
+        specificCity: "",
+        type: "Administrativo",
+        appointmentDate: "2026-07-13",
+        appointmentTime: "09:30",
+        returnDate: "",
+        returnTime: "",
+        examDate: "",
+        examTime: "",
+        examType: "",
+        declaration: "Não",
+        payer: "Cliente",
+        consultationValue: 300.00,
+        examValue: 0.00,
+        notes: "",
+        refMonth: "07",
+        refYear: "2026"
+    },
+    {
+        id: "6",
+        name: "ELIELSON APARECIDO DE ABREU",
+        city: "Alto Alegre",
+        specificCity: "",
+        type: "Administrativo",
+        appointmentDate: "2026-07-15",
+        appointmentTime: "09:30",
+        returnDate: "",
+        returnTime: "",
+        examDate: "",
+        examTime: "",
+        examType: "",
+        declaration: "Não",
+        payer: "Cliente",
+        consultationValue: 300.00,
+        examValue: 0.00,
+        notes: "",
+        refMonth: "07",
+        refYear: "2026"
+    },
+    {
+        id: "7",
+        name: "PEDRO PROCÓPIO FREIRES",
+        city: "Alto Alegre",
+        specificCity: "",
+        type: "Administrativo",
+        appointmentDate: "2026-07-15",
+        appointmentTime: "10:00",
+        returnDate: "",
+        returnTime: "",
+        examDate: "",
+        examTime: "",
+        examType: "",
+        declaration: "Não",
+        payer: "Cliente",
+        consultationValue: 300.00,
+        examValue: 0.00,
+        notes: "",
+        refMonth: "07",
+        refYear: "2026"
+    },
+    {
+        id: "8",
+        name: "LUCIMAR LOOSE GOMES",
+        city: "Alto Alegre",
+        specificCity: "",
+        type: "Administrativo",
+        appointmentDate: "2026-07-15",
+        appointmentTime: "12:00",
+        returnDate: "",
+        returnTime: "",
+        examDate: "",
+        examTime: "",
+        examType: "",
+        declaration: "Não",
+        payer: "Cliente",
+        consultationValue: 300.00,
+        examValue: 0.00,
+        notes: "",
+        refMonth: "07",
+        refYear: "2026"
+    },
+    {
+        id: "9",
+        name: "NILZA MOREIRA DA SILVA SANTOS",
+        city: "Alto Alegre",
+        specificCity: "",
+        type: "Administrativo",
+        appointmentDate: "2026-07-16",
+        appointmentTime: "11:00",
+        returnDate: "",
+        returnTime: "",
+        examDate: "",
+        examTime: "",
+        examType: "",
+        declaration: "Não",
+        payer: "Cliente",
+        consultationValue: 300.00,
+        examValue: 0.00,
+        notes: "",
+        refMonth: "07",
+        refYear: "2026"
+    },
+    {
+        id: "10",
+        name: "ELZA MARIA DA SILVA",
+        city: "Alto Alegre",
+        specificCity: "",
+        type: "Administrativo",
+        appointmentDate: "2026-07-02",
+        appointmentTime: "09:00",
+        returnDate: "",
+        returnTime: "",
+        examDate: "",
+        examTime: "",
+        examType: "",
+        declaration: "Não",
+        payer: "Cliente",
+        consultationValue: 300.00,
+        examValue: 0.00,
+        notes: "",
+        refMonth: "07",
+        refYear: "2026"
+    },
+    {
+        id: "11",
+        name: "REINALDO BATISTA DA SILVA",
+        city: "Alto Alegre",
+        specificCity: "",
+        type: "Administrativo",
+        appointmentDate: "2026-07-17",
+        appointmentTime: "10:30",
+        returnDate: "",
+        returnTime: "",
+        examDate: "",
+        examTime: "",
+        examType: "",
+        declaration: "Não",
+        payer: "Cliente",
+        consultationValue: 300.00,
+        examValue: 0.00,
+        notes: "",
+        refMonth: "07",
+        refYear: "2026"
+    },
+    {
+        id: "12",
+        name: "WELTON JHON CALIXTO DE LIMA DE JESUS",
+        city: "Mistos",
+        specificCity: "Cacoal",
+        type: "Administrativo",
+        appointmentDate: "2026-07-15",
+        appointmentTime: "11:30",
+        returnDate: "",
+        returnTime: "",
+        examDate: "",
+        examTime: "",
+        examType: "",
+        declaration: "Não",
+        payer: "Cliente",
+        consultationValue: 300.00,
+        examValue: 0.00,
+        notes: "",
+        refMonth: "07",
+        refYear: "2026"
+    },
+    {
+        id: "13",
+        name: "DALVINO BANDEIRA DA SILVA",
+        city: "Mistos",
+        specificCity: "Rolim de Moura",
+        type: "Administrativo",
+        appointmentDate: "2026-07-23",
+        appointmentTime: "09:30",
+        returnDate: "",
+        returnTime: "",
+        examDate: "",
+        examTime: "",
+        examType: "",
+        declaration: "Não",
+        payer: "Cliente",
+        consultationValue: 300.00,
+        examValue: 0.00,
+        notes: "",
+        refMonth: "07",
+        refYear: "2026"
+    },
+    {
+        id: "14",
+        name: "ROSA NETTO VIANA",
+        city: "Mistos",
+        specificCity: "Pimenta Bueno",
+        type: "Judicial",
+        appointmentDate: "2026-07-06",
+        appointmentTime: "18:30",
+        returnDate: "",
+        returnTime: "",
+        examDate: "",
+        examTime: "",
+        examType: "",
+        declaration: "Sim",
+        payer: "Cliente",
+        consultationValue: 300.00,
+        examValue: 0.00,
+        notes: "Declaração enviada.",
+        refMonth: "07",
+        refYear: "2026"
+    }
+];
+
+const MONTH_NAMES = {
+    "01": "Janeiro", "02": "Fevereiro", "03": "Março", "04": "Abril",
+    "05": "Maio", "06": "Junho", "07": "Julho", "08": "Agosto",
+    "09": "Setembro", "10": "Outubro", "11": "Novembro", "12": "Dezembro"
+};
+
+// Estado Inicial do App
+let clients = [];
+let currentCityTab = "Todos"; // Aba de Cidades ativa
+let currentSelectedYear = "2026"; // Ano de Pasta ativo
+let currentSelectedMonth = "07"; // Mês de Pasta ativo (Padrão Julho)
+
+window.onload = function() {
+    const saved = localStorage.getItem("almeida_negri_clients");
+    if (saved) {
+        try {
+            clients = JSON.parse(saved);
+            
+            // Migrar e garantir que todos possuam uma pasta (Mês/Ano) correspondente
+            clients = clients.map(client => {
+                if (client.consultationValue === undefined) {
+                    client.consultationValue = client.value !== undefined ? parseFloat(client.value) : 300.00;
+                }
+                if (client.examValue === undefined) client.examValue = 0.00;
+                if (client.examType === undefined) client.examType = "";
+                if (client.returnDate === undefined) client.returnDate = "";
+                if (client.returnTime === undefined) client.returnTime = "";
+                if (client.examDate === undefined) client.examDate = "";
+                if (client.examTime === undefined) client.examTime = "";
+                
+                // Mapear pasta automática se estiver faltando baseado na data de agendamento
+                if (!client.refYear || !client.refMonth) {
+                    if (client.appointmentDate && client.appointmentDate.length === 10) {
+                        const parts = client.appointmentDate.split('-');
+                        client.refYear = parts[0];
+                        client.refMonth = parts[1];
+                    } else {
+                        // Forçar padrão para julho de 2026 se não houver data
+                        client.refYear = "2026";
+                        client.refMonth = "07";
+                    }
+                }
+                return client;
+            });
+        } catch(e) {
+            clients = [...defaultClients];
+        }
+    } else {
+        clients = [...defaultClients];
+        localStorage.setItem("almeida_negri_clients", JSON.stringify(clients));
+    }
+    
+    // Obter última sincronização
+    const savedDate = localStorage.getItem("almeida_negri_last_update");
+    if(savedDate) {
+        document.getElementById("update-info-label").innerText = `Atualizado em: ${savedDate}`;
+    } else {
+        updateLastUpdateDate();
+    }
+    
+    // Inicializar os seletores principais
+    document.getElementById("select-year").value = currentSelectedYear;
+    
+    initApp();
+};
+
+function updateLastUpdateDate() {
+    const now = new Date();
+    const formatted = now.toLocaleDateString('pt-BR') + ' às ' + now.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
+    localStorage.setItem("almeida_negri_last_update", formatted);
+    document.getElementById("update-info-label").innerText = `Atualizado em: ${formatted}`;
+}
+
+function initApp() {
+    renderMonthsGrid();
+    renderTabs();
+    applyFilters();
+}
+
+function renderMonthsGrid() {
+    const grid = document.getElementById("months-navigation-grid");
+    grid.innerHTML = "";
+    
+    Object.keys(MONTH_NAMES).forEach(mCode => {
+        // Contar quantos registros existem nesta pasta anual/mensal específica
+        const totalInMonth = clients.filter(c => c.refYear === currentSelectedYear && c.refMonth === mCode).length;
+        const isActive = currentSelectedMonth === mCode;
+        
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => selectMonthFolder(mCode);
+        
+        btn.className = `p-2 rounded-xl border transition-all text-center flex flex-col justify-center items-center gap-1 ${
+            isActive 
+            ? "bg-[#611c24] text-white border-[#611c24] shadow-md transform scale-[1.03]" 
+            : "bg-stone-50 hover:bg-stone-100 text-stone-700 border-stone-200"
+        }`;
+        
+        btn.innerHTML = `
+            <span class="text-[10px] font-bold uppercase tracking-wider ${isActive ? 'text-stone-300' : 'text-stone-400'}">${MONTH_NAMES[mCode].substring(0, 3)}</span>
+            <span class="text-xs font-bold leading-none">${MONTH_NAMES[mCode]}</span>
+            <span class="px-1.5 py-0.5 text-[9px] rounded-full font-bold mt-1 ${isActive ? 'bg-white text-[#611c24]' : 'bg-stone-200 text-stone-700'}">
+                ${totalInMonth}
+            </span>
+        `;
+        grid.appendChild(btn);
+    });
+}
+
+function selectMonthFolder(mCode) {
+    currentSelectedMonth = mCode;
+    renderMonthsGrid();
+    applyFilters();
+}
+
+function changeYearFilter(year) {
+    currentSelectedYear = year;
+    renderMonthsGrid();
+    applyFilters();
+}
+
+function renderTabs() {
+    const cities = ["Todos", "Alta Floresta", "Alto Alegre", "Mistos"];
+    const nav = document.getElementById("tabs-navigation");
+    nav.innerHTML = "";
+    
+    cities.forEach(city => {
+        // Filtrar contagem dentro da pasta do Mês e Ano de trabalho selecionados
+        const count = city === "Todos" 
+            ? clients.filter(c => c.refYear === currentSelectedYear && c.refMonth === currentSelectedMonth).length 
+            : clients.filter(c => c.city === city && c.refYear === currentSelectedYear && c.refMonth === currentSelectedMonth).length;
+        
+        const btn = document.createElement("button");
+        btn.onclick = () => selectTab(city);
+        btn.className = `py-4 px-1 border-b-2 font-semibold text-sm flex items-center gap-2 transition-all ${
+            currentCityTab === city 
+            ? "border-[#611c24] text-[#611c24]" 
+            : "border-transparent text-stone-500 hover:text-stone-700 hover:border-stone-300"
+        }`;
+        
+        btn.innerHTML = `
+            <span>${city}</span>
+            <span class="px-2 py-0.5 text-xs rounded-full ${currentCityTab === city ? 'bg-[#611c24] text-white' : 'bg-stone-200 text-stone-700'}">${count}</span>
+        `;
+        nav.appendChild(btn);
+    });
+}
+
+function selectTab(city) {
+    currentCityTab = city;
+    renderTabs();
+    applyFilters();
+}
+
+function applyFilters() {
+    const searchTerm = document.getElementById("search-input").value.toLowerCase().trim();
+    const filterType = document.getElementById("filter-type").value;
+    const filterPayer = document.getElementById("filter-payer").value;
+    const filterDecl = document.getElementById("filter-decl").value;
+    const searchInfoBadge = document.getElementById("search-info-badge");
+    
+    // Configura o título de impressão dinâmica
+    const printPeriodTitle = document.getElementById("print-period-title");
+    if (printPeriodTitle) {
+        printPeriodTitle.innerText = `PASTA: ${MONTH_NAMES[currentSelectedMonth].toUpperCase()} DE ${currentSelectedYear}`;
+    }
+
+    let isGlobalSearch = searchTerm.length > 0;
+    
+    if (isGlobalSearch) {
+        searchInfoBadge.classList.remove("hidden");
+    } else {
+        searchInfoBadge.classList.add("hidden");
+    }
+    
+    let filtered = clients.filter(client => {
+        // SE houver um termo digitado, a busca ignora a pasta ativa e faz varredura completa ("Busca Global")
+        if (!isGlobalSearch) {
+            if (client.refYear !== currentSelectedYear || client.refMonth !== currentSelectedMonth) return false;
+        }
+        
+        if (currentCityTab !== "Todos" && client.city !== currentCityTab) return false;
+        
+        const matchesSearch = 
+            client.name.toLowerCase().includes(searchTerm) || 
+            (client.notes && client.notes.toLowerCase().includes(searchTerm)) ||
+            (client.specificCity && client.specificCity.toLowerCase().includes(searchTerm)) ||
+            (client.appointmentDate && client.appointmentDate.includes(searchTerm)) ||
+            (client.refYear && client.refYear.includes(searchTerm)) ||
+            (MONTH_NAMES[client.refMonth] && MONTH_NAMES[client.refMonth].toLowerCase().includes(searchTerm));
+            
+        if (!matchesSearch) return false;
+        
+        if (filterType && client.type !== filterType) return false;
+        if (filterPayer && client.payer !== filterPayer) return false;
+        
+        if (filterDecl) {
+            if (filterDecl === "Sim" && client.declaration !== "Sim") return false;
+            if (filterDecl === "Não" && client.declaration === "Sim") return false;
+        }
+        
+        return true;
+    });
+
+    // Ordenação Cronológica (Consultas futuras primeiro)
+    filtered.sort((a, b) => {
+        const dateA = a.appointmentDate && a.appointmentDate !== "" ? a.appointmentDate : "9999-12-31";
+        const dateB = b.appointmentDate && b.appointmentDate !== "" ? b.appointmentDate : "9999-12-31";
+        
+        if (dateA !== dateB) {
+            return dateA.localeCompare(dateB);
+        }
+        
+        const timeA = a.appointmentTime && a.appointmentTime !== "" ? a.appointmentTime : "23:59";
+        const timeB = b.appointmentTime && b.appointmentTime !== "" ? b.appointmentTime : "23:59";
+        
+        return timeA.localeCompare(timeB);
+    });
+    
+    updateStats(filtered);
+    renderClients(filtered, isGlobalSearch);
+}
+
+function resetFilters() {
+    document.getElementById("search-input").value = "";
+    document.getElementById("filter-type").value = "";
+    document.getElementById("filter-payer").value = "";
+    document.getElementById("filter-decl").value = "";
+    applyFilters();
+    showToast("Filtros limpos!", "info");
+}
+
+function updateStats(filteredData) {
+    // Total de Clientes filtrados
+    document.getElementById("stat-total-clients").innerText = filteredData.length;
+    
+    // Somatória do que a Dra. Sônia pagará (Consulta + Exame)
+    const totalSonia = filteredData
+        .filter(c => c.payer === 'Dra. Sônia')
+        .reduce((acc, c) => acc + (parseFloat(c.consultationValue) || 0) + (parseFloat(c.examValue) || 0), 0);
+    document.getElementById("stat-total-sonia").innerText = totalSonia.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    
+    // Somatória do que os Clientes pagarão individualmente (Consulta + Exame)
+    const totalClientsPay = filteredData
+        .filter(c => c.payer === 'Cliente')
+        .reduce((acc, c) => acc + (parseFloat(c.consultationValue) || 0) + (parseFloat(c.examValue) || 0), 0);
+    document.getElementById("stat-total-clients-pay").innerText = totalClientsPay.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    
+    // Quantidade de Processos Administrativos e Judiciais
+    const adminCount = filteredData.filter(c => c.type === 'Administrativo').length;
+    const judicialCount = filteredData.filter(c => c.type === 'Judicial').length;
+    document.getElementById("stat-process-types").innerText = `${adminCount} / ${judicialCount}`;
+    
+    // Quantidade de quem paga (Sônia vs Cliente)
+    const soniaPayerCount = filteredData.filter(c => c.payer === 'Dra. Sônia').length;
+    const clientPayerCount = filteredData.filter(c => c.payer === 'Cliente').length;
+    document.getElementById("stat-count-payer").innerText = `${soniaPayerCount} / ${clientPayerCount}`;
+}
+
+function formatDateBR(dateStr) {
+    if(!dateStr || dateStr === "0000-00-00" || dateStr === "") return "Não agendado";
+    const parts = dateStr.split('-');
+    if(parts.length !== 3) return dateStr;
+    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+
+function renderClients(filteredData, isGlobalSearch) {
+    const container = document.getElementById("clients-container");
+    container.innerHTML = "";
+    
+    if(filteredData.length === 0) {
+        container.innerHTML = `
+            <div class="text-center py-12 bg-white rounded-2xl border border-stone-200">
+                <i class="fa-regular fa-folder-open text-stone-300 text-5xl mb-4"></i>
+                <p class="text-stone-500 font-medium">Nenhum agendamento encontrado nesta pasta ou com este termo.</p>
+                <button onclick="resetFilters()" class="text-[#611c24] font-semibold underline mt-2 text-sm hover:text-[#4a1218]">Limpar Filtros</button>
+            </div>
+        `;
+        return;
+    }
+    
+    // Agrupar clientes por cidade
+    const groups = {};
+    filteredData.forEach(c => {
+        if(!groups[c.city]) groups[c.city] = [];
+        groups[c.city].push(c);
+    });
+    
+    const sortedCities = Object.keys(groups).sort();
+    
+    sortedCities.forEach(city => {
+        const citySection = document.createElement("section");
+        citySection.className = "space-y-4 print-only-section page-break-inside-avoid";
+        
+        citySection.innerHTML = `
+            <div class="flex items-center justify-between border-b border-stone-300 pb-2 mt-4">
+                <h3 class="cinzel-brand text-lg font-bold text-[#611c24] uppercase tracking-wider flex items-center gap-2">
+                    <i class="fa-solid fa-location-dot text-sm text-stone-500"></i> CIDADE: ${city}
+                </h3>
+                <span class="text-xs font-semibold bg-stone-100 text-stone-600 px-3 py-1 rounded-full no-print">
+                    ${groups[city].length} ${groups[city].length === 1 ? 'registro' : 'registros'} (Ordenados por Data)
+                </span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="grid-${city.replace(/\s+/g, '-')}"></div>
+        `;
+        
+        container.appendChild(citySection);
+        const grid = document.getElementById(`grid-${city.replace(/\s+/g, '-')}`);
+        
+        groups[city].forEach((client, idx) => {
+            const card = document.createElement("div");
+            card.className = "card-client bg-white border border-stone-200 p-5 rounded-2xl shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between relative";
+            
+            const isPayerSonia = client.payer === "Dra. Sônia";
+            const consultationValue = parseFloat(client.consultationValue) || 0;
+            const examValue = parseFloat(client.examValue) || 0;
+            const totalValue = consultationValue + examValue;
+
+            const formattedConsultation = consultationValue.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            const formattedExam = examValue.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            const formattedTotal = totalValue.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            
+            const mistosCityBadge = (client.city === "Mistos" && client.specificCity) ? `
+                <span class="bg-amber-100 text-amber-900 border border-amber-200 px-2 py-0.5 rounded text-[10px] font-bold inline-flex items-center gap-1 uppercase" title="Cidade de Residência">
+                    <i class="fa-solid fa-map-pin text-[9px]"></i> ${client.specificCity}
+                </span>
+            ` : '';
+
+            // Tag que mostra em qual pasta de Mês/Ano o cliente se encontra
+            const folderBadge = `
+                <span class="bg-stone-100 text-stone-600 border border-stone-200/60 px-2 py-0.5 rounded text-[10px] font-bold inline-flex items-center gap-1 uppercase" title="Pasta Mensal">
+                    <i class="fa-regular fa-folder-open text-[#611c24]"></i> ${MONTH_NAMES[client.refMonth]}/${client.refYear}
+                </span>
+            `;
+            
+            card.innerHTML = `
+                <div>
+                    <!-- Header do Cliente -->
+                    <div class="flex justify-between items-start gap-2 mb-3">
+                        <div class="flex flex-wrap gap-1 items-center">
+                            <span class="text-stone-400 text-xs font-bold uppercase tracking-wider font-mono">#${idx + 1}</span>
+                            ${mistosCityBadge}
+                            ${folderBadge}
+                        </div>
+                        <!-- Tags e Badges -->
+                        <div class="flex gap-1">
+                            <span class="px-2 py-0.5 rounded text-[11px] font-bold ${client.type === 'Judicial' ? 'bg-purple-100 text-purple-800' : 'bg-blue-100 text-blue-800'}">
+                                ${client.type}
+                            </span>
+                            <span class="px-2 py-0.5 rounded text-[11px] font-bold ${client.declaration === 'Sim' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                                Declaração: ${client.declaration === 'Sim' ? 'Sim' : 'Não'}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <!-- Nome -->
+                    <h4 class="font-bold text-stone-900 text-base mb-4 leading-snug tracking-wide uppercase font-sans">${client.name}</h4>
+                    
+                    <!-- Informações Principais de Agendamento -->
+                    <div class="space-y-2 text-xs border-t border-stone-100 pt-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-stone-500 font-medium"><i class="fa-solid fa-user-doctor text-stone-400 mr-1"></i> Consulta:</span>
+                            <span class="font-semibold text-stone-800 bg-stone-50 px-2 py-1 rounded text-right">
+                                ${formatDateBR(client.appointmentDate)} ${client.appointmentTime ? 'às ' + client.appointmentTime : ''}
+                            </span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-stone-500 font-medium"><i class="fa-solid fa-rotate-left text-purple-400 mr-1"></i> Retorno:</span>
+                            <span class="font-semibold text-stone-800 bg-purple-50/50 px-2 py-1 rounded text-right">
+                                ${formatDateBR(client.returnDate)} ${client.returnTime ? 'às ' + client.returnTime : ''}
+                            </span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <div class="flex items-center justify-between">
+                                <span class="text-stone-500 font-medium"><i class="fa-solid fa-file-medical text-blue-400 mr-1"></i> Exame:</span>
+                                <span class="font-semibold text-stone-800 bg-blue-50/50 px-2 py-1 rounded text-right">
+                                    ${formatDateBR(client.examDate)} ${client.examTime ? 'às ' + client.examTime : ''}
+                                </span>
+                            </div>
+                            ${client.examType ? `
+                            <div class="mt-1 bg-blue-50/20 border border-blue-100/50 p-2 rounded-lg text-xs text-stone-700">
+                                <span class="font-bold text-blue-900"><i class="fa-solid fa-microscope mr-1 text-[10px]"></i>Exame(s) a Realizar:</span>
+                                <p class="mt-0.5 text-stone-600 italic">${client.examType}</p>
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                    
+                    <!-- Informações Financeiras Desmembradas -->
+                    <div class="mt-4 pt-3 border-t border-stone-100 space-y-1.5">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-stone-500 font-medium">Responsabilidade:</span>
+                            <span class="font-bold ${isPayerSonia ? 'text-amber-700 bg-amber-50' : 'text-stone-700 bg-stone-100'} px-2 py-0.5 rounded">
+                                ${isPayerSonia ? 'Dra. Sônia Paga' : 'Cliente Paga'}
+                            </span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-stone-500 font-medium">Valor Consulta:</span>
+                            <span class="font-semibold text-stone-700">${formattedConsultation}</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-stone-500 font-medium">Valor Exame:</span>
+                            <span class="font-semibold text-stone-700">${formattedExam}</span>
+                        </div>
+                        <div class="flex items-center justify-between border-t border-dashed border-stone-200 pt-1.5 mt-1">
+                            <span class="text-xs text-stone-500 font-bold">Valor Total:</span>
+                            <span class="font-bold text-[#611c24] text-sm">${formattedTotal}</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Observações -->
+                    ${client.notes ? `
+                        <div class="mt-4 p-2 bg-stone-50 rounded-lg text-xs text-stone-600 border border-stone-100 italic">
+                            <strong>Obs:</strong> ${client.notes}
+                        </div>
+                    ` : ''}
+                </div>
+                
+                <!-- Ações e Botões de Controle -->
+                <div class="mt-5 pt-4 border-t border-stone-100 flex flex-col gap-3 no-print">
+                    <!-- WhatsApp Lembretes de 3 Colunas -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+                        <!-- Lembrete Consulta -->
+                        <button onclick="copyWppReminder('${client.id}', 'consulta')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[10px] font-bold py-2 px-1 rounded-xl border border-emerald-200 flex items-center justify-center gap-1 transition-all" title="Lembrete Consulta Médica">
+                            <i class="fa-brands fa-whatsapp text-xs text-emerald-600"></i> Consulta
+                        </button>
+                        <!-- Lembrete Retorno -->
+                        <button onclick="copyWppReminder('${client.id}', 'retorno')" class="bg-purple-50 hover:bg-purple-100 text-purple-800 text-[10px] font-bold py-2 px-1 rounded-xl border border-purple-200 flex items-center justify-center gap-1 transition-all" title="Lembrete Retorno de Consulta">
+                            <i class="fa-brands fa-whatsapp text-xs text-purple-600"></i> Retorno
+                        </button>
+                        <!-- Lembrete Exame -->
+                        <button onclick="copyWppReminder('${client.id}', 'exame')" class="bg-blue-50 hover:bg-blue-100 text-blue-800 text-[10px] font-bold py-2 px-1 rounded-xl border border-blue-200 flex items-center justify-center gap-1 transition-all" title="Lembrete Clínico Nova Imagem">
+                            <i class="fa-brands fa-whatsapp text-xs text-blue-600"></i> Exame
+                        </button>
+                    </div>
+
+                    <!-- Editar e Excluir -->
+                    <div class="flex justify-end gap-2 pt-1 border-t border-stone-100/50">
+                        <button onclick="editClient('${client.id}')" class="p-1.5 text-stone-500 hover:text-[#611c24] hover:bg-stone-100 rounded-lg transition-all" title="Editar">
+                            <i class="fa-regular fa-pen-to-square"></i>
+                        </button>
+                        <button onclick="confirmDeleteClient('${client.id}')" class="p-1.5 text-stone-400 hover:text-rose-600 hover:bg-stone-100 rounded-lg transition-all" title="Excluir">
+                            <i class="fa-regular fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            grid.appendChild(card);
+        });
+    });
+}
+
+function copyWppReminder(id, type) {
+    const client = clients.find(c => c.id === id);
+    if(!client) return;
+    
+    let dateFormatted = "";
+    let timeFormatted = "";
+    let message = "";
+
+    if (type === 'consulta') {
+        dateFormatted = formatDateBR(client.appointmentDate);
+        timeFormatted = client.appointmentTime || "00:00";
+        const address = "Avenida Guaporé, n° 2860, Centro de Cacoal";
+        message = `Olá, *${client.name}*!\n\nConfirmamos o seu agendamento de *Consulta Médica com o Dr. Marcus* agendada pelo escritório *Almeida Negri*.\n\n📅 *Data:* ${dateFormatted}\n⏰ *Horário:* ${timeFormatted} hrs\n📍 *Endereço:* ${address}\n\nPor favor, se houver qualquer imprevisto, nos avise com antecedência. Qualquer dúvida, estamos à disposição! ⚖️`;
+    } else if (type === 'retorno') {
+        dateFormatted = formatDateBR(client.returnDate);
+        timeFormatted = client.returnTime || "00:00";
+        const address = "Avenida Guaporé, n° 2860, Centro de Cacoal";
+        message = `Olá, *${client.name}*!\n\nConfirmamos o seu agendamento de *Retorno de Consulta* com o escritório *Almeida Negri*.\n\n📅 *Data:* ${dateFormatted}\n⏰ *Horário:* ${timeFormatted} hrs\n📍 *Endereço:* ${address}\n\nPor favor, se houver qualquer imprevisto, nos avise com antecedência. Qualquer dúvida, estamos à disposição! ⚖️`;
+    } else if (type === 'exame') {
+        dateFormatted = formatDateBR(client.examDate);
+        timeFormatted = client.examTime || "00:00";
+        const address = "Avenida São Paulo, Centro, Cacoal - RO, 78976-020, Brasil";
+        message = `Olá, *${client.name}*!\n\nConfirmamos o seu agendamento *para o exame na Clínica Nova Imagem* agendado pelo escritório *Almeida Negri*.\n\n` +
+                  (client.examType ? `🔬 *Exame(s) a realizar:* ${client.examType}\n` : '') +
+                  `📅 *Data/Detalhes:* ${dateFormatted} às ${timeFormatted} hrs\n📍 *Endereço:* ${address}\n\nPor favor, se houver qualquer imprevisto, nos avise com antecedência. Qualquer dúvida, estamos à disposição! ⚖️`;
+    }
+    
+    const tempText = document.createElement("textarea");
+    tempText.value = message;
+    document.body.appendChild(tempText);
+    tempText.select();
+    try {
+        document.execCommand('copy');
+        showToast(`Lembrete de ${type.toUpperCase()} copiado! Cole diretamente no WhatsApp.`, "success");
+    } catch (err) {
+        showToast("Erro ao copiar o lembrete.", "error");
+    }
+    document.body.removeChild(tempText);
+}
+
+function autoSyncReferenceFolder(dateValue) {
+    if (dateValue && dateValue.length === 10) {
+        const parts = dateValue.split('-');
+        const year = parts[0];
+        const month = parts[1];
+        
+        // Sincronizar os seletores do modal automaticamente
+        document.getElementById("form-ref-year").value = year;
+        document.getElementById("form-ref-month").value = month;
+    }
+}
+
+function toggleMistosCityField() {
+    const citySelect = document.getElementById("form-city");
+    const container = document.getElementById("form-mistos-city-container");
+    const specificInput = document.getElementById("form-specific-city");
+    
+    if (citySelect.value === "Mistos") {
+        container.classList.remove("hidden");
+        specificInput.setAttribute("required", "required");
+    } else {
+        container.classList.add("hidden");
+        specificInput.removeAttribute("required");
+        specificInput.value = "";
+    }
+}
+
+function openClientModal() {
+    document.getElementById("modal-title").innerText = "Novo Agendamento";
+    document.getElementById("client-form").reset();
+    document.getElementById("form-client-id").value = "";
+    
+    // Auto preencher a pasta com base no ano/mês que o usuário está visualizando agora!
+    document.getElementById("form-ref-year").value = currentSelectedYear;
+    document.getElementById("form-ref-month").value = currentSelectedMonth;
+    
+    document.getElementById("form-date-appointment").value = "";
+    document.getElementById("form-time-appointment").value = "";
+    document.getElementById("form-date-return").value = "";
+    document.getElementById("form-time-return").value = "";
+    document.getElementById("form-date-exams").value = "";
+    document.getElementById("form-time-exams").value = "";
+    document.getElementById("form-exam-type").value = "";
+    document.getElementById("form-consultation-value").value = "300.00";
+    document.getElementById("form-exam-value").value = "0.00";
+    document.getElementById("form-mistos-city-container").classList.add("hidden");
+    document.getElementById("client-modal").classList.remove("hidden");
+}
+
+function closeClientModal() {
+    document.getElementById("client-modal").classList.add("hidden");
+}
+
+function editClient(id) {
+    const client = clients.find(c => c.id === id);
+    if(!client) return;
+    
+    document.getElementById("modal-title").innerText = "Editar Agendamento";
+    document.getElementById("form-client-id").value = client.id;
+    document.getElementById("form-name").value = client.name;
+    document.getElementById("form-city").value = client.city;
+    
+    // Pasta Organizadora
+    document.getElementById("form-ref-year").value = client.refYear || currentSelectedYear;
+    document.getElementById("form-ref-month").value = client.refMonth || currentSelectedMonth;
+    
+    // Valores
+    document.getElementById("form-consultation-value").value = client.consultationValue !== undefined ? client.consultationValue : 300.00;
+    document.getElementById("form-exam-value").value = client.examValue !== undefined ? client.examValue : 0.00;
+    
+    document.getElementById("form-date-appointment").value = client.appointmentDate || "";
+    document.getElementById("form-time-appointment").value = client.appointmentTime || "";
+    document.getElementById("form-date-return").value = client.returnDate || "";
+    document.getElementById("form-time-return").value = client.returnTime || "";
+    document.getElementById("form-date-exams").value = client.examDate || "";
+    document.getElementById("form-time-exams").value = client.examTime || "";
+    document.getElementById("form-exam-type").value = client.examType || "";
+    
+    document.getElementById("form-declaration").value = client.declaration || "Não";
+    document.getElementById("form-notes").value = client.notes || "";
+    
+    const specificInput = document.getElementById("form-specific-city");
+    if(client.city === "Mistos") {
+        document.getElementById("form-mistos-city-container").classList.remove("hidden");
+        specificInput.setAttribute("required", "required");
+        specificInput.value = client.specificCity || "";
+    } else {
+        document.getElementById("form-mistos-city-container").classList.add("hidden");
+        specificInput.removeAttribute("required");
+        specificInput.value = "";
+    }
+    
+    const typeRadios = document.getElementsByName("form-type");
+    typeRadios.forEach(r => {
+        if(r.value === client.type) r.checked = true;
+    });
+    
+    const payerRadios = document.getElementsByName("form-payer");
+    payerRadios.forEach(r => {
+        if(r.value === client.payer) r.checked = true;
+    });
+    
+    document.getElementById("client-modal").classList.remove("hidden");
+}
+
+function saveClient(event) {
+    event.preventDefault();
+    
+    const id = document.getElementById("form-client-id").value;
+    const name = document.getElementById("form-name").value.trim().toUpperCase();
+    const city = document.getElementById("form-city").value;
+    const specificCity = city === "Mistos" ? document.getElementById("form-specific-city").value.trim() : "";
+    
+    // Pasta Organizadora de Mês e Ano
+    const refYear = document.getElementById("form-ref-year").value;
+    const refMonth = document.getElementById("form-ref-month").value;
+    
+    // Resgate de valores separados
+    const consultationValue = parseFloat(document.getElementById("form-consultation-value").value) || 0;
+    const examValue = parseFloat(document.getElementById("form-exam-value").value) || 0;
+    
+    const appointmentDate = document.getElementById("form-date-appointment").value;
+    const appointmentTime = document.getElementById("form-time-appointment").value;
+    const returnDate = document.getElementById("form-date-return").value;
+    const returnTime = document.getElementById("form-time-return").value;
+    const examDate = document.getElementById("form-date-exams").value;
+    const examTime = document.getElementById("form-time-exams").value;
+    const examType = document.getElementById("form-exam-type").value.trim();
+    
+    const declaration = document.getElementById("form-declaration").value;
+    const notes = document.getElementById("form-notes").value.trim();
+    
+    let type = "Administrativo";
+    const typeRadios = document.getElementsByName("form-type");
+    for(let r of typeRadios) {
+        if(r.checked) type = r.value;
+    }
+    
+    let payer = "Cliente";
+    const payerRadios = document.getElementsByName("form-payer");
+    for(let r of payerRadios) {
+        if(r.checked) payer = r.value;
+    }
+    
+    if(id) {
+        const index = clients.findIndex(c => c.id === id);
+        if(index !== -1) {
+            clients[index] = {
+                id, name, city, specificCity, type, appointmentDate, appointmentTime, returnDate, returnTime, examDate, examTime, examType, declaration, payer, consultationValue, examValue, notes, refYear, refMonth
+            };
+            showToast("Agendamento editado com sucesso!", "success");
+        }
+    } else {
+        const newClient = {
+            id: Date.now().toString(),
+            name, city, specificCity, type, appointmentDate, appointmentTime, returnDate, returnTime, examDate, examTime, examType, declaration, payer, consultationValue, examValue, notes, refYear, refMonth
+        };
+        clients.push(newClient);
+        showToast("Novo agendamento criado com sucesso!", "success");
+    }
+    
+    // Atualizar visualização para a pasta onde o cliente foi salvo
+    currentSelectedYear = refYear;
+    currentSelectedMonth = refMonth;
+    document.getElementById("select-year").value = currentSelectedYear;
+    
+    localStorage.setItem("almeida_negri_clients", JSON.stringify(clients));
+    updateLastUpdateDate();
+    closeClientModal();
+    initApp();
+}
+
+function confirmDeleteClient(id) {
+    const client = clients.find(c => c.id === id);
+    if(!client) return;
+    
+    const confirmBox = document.createElement("div");
+    confirmBox.className = "fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50 no-print";
+    confirmBox.innerHTML = `
+        <div class="bg-white p-6 rounded-2xl max-w-sm w-full shadow-2xl text-center space-y-4">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
+                <i class="fa-regular fa-trash-can text-xl"></i>
+            </div>
+            <h4 class="text-lg font-bold text-stone-900 font-sans">Excluir Agendamento?</h4>
+            <p class="text-xs text-stone-500">Tem certeza que deseja excluir o agendamento de <strong class="text-stone-700">${client.name}</strong>? Esta ação não pode ser desfeita.</p>
+            <div class="flex gap-2 justify-center pt-2">
+                <button id="cancel-del" class="px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-lg text-xs font-semibold transition-colors">Cancelar</button>
+                <button id="confirm-del" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-xs font-semibold transition-colors">Excluir</button>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(confirmBox);
+    
+    document.getElementById("cancel-del").onclick = () => {
+        document.body.removeChild(confirmBox);
+    };
+    
+    document.getElementById("confirm-del").onclick = () => {
+        clients = clients.filter(c => c.id !== id);
+        localStorage.setItem("almeida_negri_clients", JSON.stringify(clients));
+        updateLastUpdateDate();
+        document.body.removeChild(confirmBox);
+        showToast("Agendamento excluído!", "success");
+        initApp();
+    };
+}
+
+function showToast(text, type = "success") {
+    const toast = document.getElementById("toast-message");
+    const icon = document.getElementById("toast-icon");
+    const txtNode = document.getElementById("toast-text");
+    
+    txtNode.innerText = text;
+    
+    if(type === "success") {
+        icon.className = "text-emerald-400";
+        icon.innerHTML = `<i class="fa-solid fa-circle-check text-lg"></i>`;
+    } else if(type === "info") {
+        icon.className = "text-blue-400";
+        icon.innerHTML = `<i class="fa-solid fa-circle-info text-lg"></i>`;
+    } else {
+        icon.className = "text-rose-400";
+        icon.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-lg"></i>`;
+    }
+    
+    toast.className = "fixed bottom-6 right-6 bg-stone-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 transform translate-y-0 opacity-100 transition-all duration-300 z-50";
+    
+    setTimeout(() => {
+        toast.className = "fixed bottom-6 right-6 bg-stone-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none z-50";
+    }, 4000);
+}
+
+function exportJSONBackup() {
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(clients, null, 2));
+    const downloadAnchor = document.createElement('a');
+    downloadAnchor.setAttribute("href", dataStr);
+    downloadAnchor.setAttribute("download", `AlmeidaNegri_Backup_${new Date().toISOString().slice(0,10)}.json`);
+    document.body.appendChild(downloadAnchor);
+    downloadAnchor.click();
+    downloadAnchor.remove();
+    showToast("Backup exportado com sucesso!", "success");
+}
+</script>
+
+</body>
+</html>
